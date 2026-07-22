@@ -1,0 +1,609 @@
+<title>Barcelona · 5 Days in February — Halal-Friendly Guide for 3</title>
+<style>
+  :root{
+    /* Barcelona / Gaudí trencadís palette */
+    --stone:      #F6F1E7;
+    --stone-2:    #EFE7D6;
+    --panel:      #FFFDF8;
+    --ink:        #2A211A;
+    --ink-soft:   #5C4F42;
+    --line:       #E2D6BF;
+    --terracotta: #BC5326;
+    --terracotta-2:#A2431C;
+    --teal:       #12756E;
+    --saffron:    #D9971F;
+    --cobalt:     #2C5AA0;
+    --shadow:     0 1px 2px rgba(60,40,20,.06), 0 8px 24px rgba(60,40,20,.08);
+    --radius:     14px;
+
+    --bg: var(--stone);
+    --card: var(--panel);
+    --text: var(--ink);
+    --muted: var(--ink-soft);
+    --border: var(--line);
+    --accent: var(--terracotta);
+    --accent-strong: var(--terracotta-2);
+
+    --serif: 'Hoefler Text','Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+    --sans: system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    --mono: ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --stone:#171210; --stone-2:#1F1813; --panel:#221A14;
+      --ink:#EFE4D3; --ink-soft:#BBA98F; --line:#3A2E24;
+      --bg:var(--stone); --card:var(--panel); --text:var(--ink);
+      --muted:var(--ink-soft); --border:var(--line);
+      --terracotta:#E07A45; --terracotta-2:#EC8A57; --teal:#3FA79E;
+      --saffron:#E8B04A; --cobalt:#6C9BE0;
+      --accent:var(--terracotta); --accent-strong:var(--terracotta-2);
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="light"]{
+    --stone:#F6F1E7; --stone-2:#EFE7D6; --panel:#FFFDF8;
+    --ink:#2A211A; --ink-soft:#5C4F42; --line:#E2D6BF;
+    --bg:var(--stone); --card:var(--panel); --text:var(--ink);
+    --muted:var(--ink-soft); --border:var(--line);
+    --terracotta:#BC5326; --terracotta-2:#A2431C; --teal:#12756E;
+    --saffron:#D9971F; --cobalt:#2C5AA0;
+    --accent:var(--terracotta); --accent-strong:var(--terracotta-2);
+    --shadow:0 1px 2px rgba(60,40,20,.06), 0 8px 24px rgba(60,40,20,.08);
+  }
+  :root[data-theme="dark"]{
+    --stone:#171210; --stone-2:#1F1813; --panel:#221A14;
+    --ink:#EFE4D3; --ink-soft:#BBA98F; --line:#3A2E24;
+    --bg:var(--stone); --card:var(--panel); --text:var(--ink);
+    --muted:var(--ink-soft); --border:var(--line);
+    --terracotta:#E07A45; --terracotta-2:#EC8A57; --teal:#3FA79E;
+    --saffron:#E8B04A; --cobalt:#6C9BE0;
+    --accent:var(--terracotta); --accent-strong:var(--terracotta-2);
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.35);
+  }
+
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:var(--sans);line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+  a{color:var(--accent-strong);text-decoration-thickness:1px;text-underline-offset:2px}
+
+  /* ---- top nav ---- */
+  nav.top{
+    position:sticky;top:0;z-index:50;
+    background:color-mix(in srgb,var(--bg) 88%, transparent);
+    backdrop-filter:saturate(1.2) blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  nav.top .row{display:flex;align-items:center;gap:6px;max-width:1000px;margin:0 auto;padding:10px 20px;overflow-x:auto}
+  nav.top .brand{font-family:var(--serif);font-weight:600;font-size:1rem;margin-right:auto;white-space:nowrap;letter-spacing:.01em}
+  nav.top .brand b{color:var(--accent)}
+  nav.top a.pill{
+    font-size:.78rem;padding:5px 11px;border-radius:999px;white-space:nowrap;
+    color:var(--muted);text-decoration:none;border:1px solid transparent;transition:.15s
+  }
+  nav.top a.pill:hover{color:var(--text);background:var(--stone-2)}
+  nav.top a.pill.active{color:var(--accent-strong);border-color:var(--border);background:var(--card)}
+
+  /* ---- mosaic band ---- */
+  .mosaic{display:flex;height:10px;width:100%;overflow:hidden}
+  .mosaic i{flex:1 0 auto;width:14px;transform:skewX(-18deg);opacity:.92}
+
+  /* ---- hero ---- */
+  header.hero{padding:56px 0 40px;position:relative}
+  .eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--teal);margin:0 0 14px}
+  h1{font-family:var(--serif);font-weight:600;line-height:1.04;letter-spacing:-.01em;
+     font-size:clamp(2.4rem,6vw,4rem);margin:0;text-wrap:balance}
+  h1 .accent{color:var(--accent)}
+  .lede{font-size:1.12rem;color:var(--muted);max-width:60ch;margin:18px 0 0}
+  .datechip{
+    display:inline-flex;gap:9px;align-items:center;margin-top:22px;
+    background:var(--card);border:1px solid var(--border);border-radius:999px;
+    padding:8px 16px;box-shadow:var(--shadow);font-size:.92rem
+  }
+  .datechip b{color:var(--accent-strong)}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 16px;box-shadow:var(--shadow)}
+  .stat .k{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .stat .v{font-family:var(--serif);font-size:1.5rem;margin-top:4px;line-height:1.1}
+  .stat .v small{font-size:.8rem;color:var(--muted);font-family:var(--sans)}
+
+  /* ---- sections ---- */
+  section{padding:44px 0;border-top:1px solid var(--border)}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 24px}
+  .sec-head .num{font-family:var(--mono);font-size:.8rem;color:var(--accent);letter-spacing:.1em}
+  h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.6rem,3.4vw,2.2rem);margin:0;letter-spacing:-.01em;text-wrap:balance}
+  h3{font-family:var(--serif);font-weight:600;font-size:1.25rem;margin:0 0 6px}
+  p{margin:0 0 14px}
+  .muted{color:var(--muted)}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+  .card.tint-teal{border-top:3px solid var(--teal)}
+  .card.tint-terra{border-top:3px solid var(--terracotta)}
+  .card.tint-saffron{border-top:3px solid var(--saffron)}
+  .card.tint-cobalt{border-top:3px solid var(--cobalt)}
+
+  ul.clean{list-style:none;padding:0;margin:0}
+  ul.clean li{padding:7px 0 7px 26px;position:relative;border-bottom:1px solid var(--border)}
+  ul.clean li:last-child{border-bottom:0}
+  ul.clean li::before{content:"";position:absolute;left:4px;top:15px;width:8px;height:8px;background:var(--teal);transform:rotate(45deg)}
+
+  /* ---- day cards ---- */
+  .day{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin-bottom:20px}
+  .day .band{display:flex;align-items:center;gap:14px;padding:16px 20px;border-bottom:1px solid var(--border)}
+  .day .dnum{
+    flex:0 0 auto;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--terracotta),var(--saffron));color:#fff;
+    font-family:var(--serif);font-size:1.3rem;font-weight:600
+  }
+  .day .dtitle{font-family:var(--serif);font-size:1.28rem;line-height:1.15}
+  .day .darea{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-top:3px}
+  .day .body{padding:6px 20px 20px}
+  .timeline{margin:0;padding:0;list-style:none}
+  .timeline li{display:flex;gap:14px;padding:12px 0;border-bottom:1px dashed var(--border)}
+  .timeline li:last-child{border-bottom:0}
+  .timeline .t{flex:0 0 84px;font-family:var(--mono);font-size:.74rem;letter-spacing:.04em;color:var(--accent-strong);padding-top:2px;text-transform:uppercase}
+  .timeline .d{flex:1}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  a.chip{
+    display:inline-flex;align-items:center;gap:6px;font-size:.8rem;text-decoration:none;
+    padding:5px 11px;border-radius:999px;border:1px solid var(--border);color:var(--text);
+    background:var(--stone-2);transition:.15s
+  }
+  a.chip:hover{border-color:var(--teal);color:var(--teal);transform:translateY(-1px)}
+  a.chip::before{content:"📍";font-size:.85em}
+  a.route{
+    display:inline-flex;align-items:center;gap:8px;font-size:.85rem;font-weight:600;text-decoration:none;
+    padding:9px 15px;border-radius:10px;color:#fff;background:var(--teal);box-shadow:var(--shadow);transition:.15s
+  }
+  a.route:hover{background:var(--accent);transform:translateY(-1px)}
+  a.route::before{content:"🧭"}
+  .note{font-size:.85rem;color:var(--muted);margin-top:12px;padding:10px 14px;background:var(--stone-2);border-left:3px solid var(--saffron);border-radius:0 8px 8px 0}
+
+  /* ---- halal grid ---- */
+  .food{display:grid;grid-template-columns:1fr;gap:8px}
+  .food .r{display:grid;grid-template-columns:1.4fr 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}
+  .food .r:last-child{border-bottom:0}
+  .food .name{font-weight:600}
+  .food .cui{font-size:.85rem;color:var(--muted)}
+  .food .tag{font-size:.72rem;font-family:var(--mono);color:var(--teal);white-space:nowrap}
+
+  /* ---- table ---- */
+  .tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+  table{border-collapse:collapse;width:100%;min-width:520px;background:var(--card)}
+  th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--border)}
+  th{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);font-size:.92rem}
+  tbody tr:hover{background:var(--stone-2)}
+  tr.total td{font-weight:700;font-size:1.02rem;background:var(--stone-2);border-top:2px solid var(--accent)}
+  tr.total td.num{color:var(--accent-strong)}
+  .ico{width:1.4em;display:inline-block}
+
+  /* ---- tiers ---- */
+  .tier{position:relative;text-align:center;padding-top:26px}
+  .tier .badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;padding:4px 12px;border-radius:999px;color:#fff}
+  .tier.mid{outline:2px solid var(--accent);outline-offset:-2px}
+  .tier .price{font-family:var(--serif);font-size:2.1rem;line-height:1}
+  .tier .pp{font-size:.85rem;color:var(--muted);margin-top:4px}
+  .tier ul{list-style:none;padding:0;margin:16px 0 0;font-size:.86rem;text-align:left}
+  .tier ul li{padding:6px 0 6px 22px;position:relative;color:var(--muted)}
+  .tier ul li::before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:700}
+
+  /* ---- checklist ---- */
+  .check{columns:2;column-gap:28px}
+  .check label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;break-inside:avoid;cursor:pointer;font-size:.94rem}
+  .check input{margin-top:5px;accent-color:var(--teal);width:16px;height:16px;flex:0 0 auto}
+  .check input:checked + span{color:var(--muted);text-decoration:line-through}
+
+  footer{padding:40px 0 60px;border-top:1px solid var(--border);color:var(--muted);font-size:.85rem}
+
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  a:focus-visible,input:focus-visible,label:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px;border-radius:6px}
+
+  @media (max-width:760px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .grid2,.grid3{grid-template-columns:1fr}
+    .check{columns:1}
+    .timeline .t{flex-basis:66px}
+    .food .r{grid-template-columns:1fr auto}
+    .food .cui{grid-column:1/-1}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    a.chip:hover,a.route:hover{transform:none}
+  }
+</style>
+
+<nav class="top">
+  <div class="row">
+    <span class="brand">🏛️ <b>Barcelona</b> · Feb 2026</span>
+    <a class="pill" href="#plan">Plan</a>
+    <a class="pill" href="#getting">Getting there</a>
+    <a class="pill" href="#stay">Stay</a>
+    <a class="pill" href="#halal">Halal food</a>
+    <a class="pill" href="#days">Itinerary</a>
+    <a class="pill" href="#cost">Costs</a>
+    <a class="pill" href="#checklist">Checklist</a>
+  </div>
+  <div class="mosaic" id="mosaic-top" aria-hidden="true"></div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero reveal">
+    <p class="eyebrow">5 days · 4 nights · 3 adults · from East Midlands</p>
+    <h1>Barcelona in February,<br><span class="accent">the halal-friendly</span> way.</h1>
+    <p class="lede">A relaxed winter city break built around Gaudí, the old town and the sea —
+      with a dedicated halal food guide, walking routes you can open in Google Maps, and a full
+      cost breakdown for three.</p>
+    <span class="datechip">📅 Suggested: <b>Thu 12 – Mon 16 Feb 2026</b> — during the free <b>Santa Eulàlia</b> winter festival</span>
+
+    <div class="stats">
+      <div class="stat"><div class="k">Route</div><div class="v">EMA → BCN <small>2h15, direct</small></div></div>
+      <div class="stat"><div class="k">Weather</div><div class="v">13–16°C <small>mild · dry</small></div></div>
+      <div class="stat"><div class="k">Halal</div><div class="v">Excellent <small>huge choice</small></div></div>
+      <div class="stat"><div class="k">Budget</div><div class="v">≈£1,850 <small>3 adults · ~£615pp</small></div></div>
+    </div>
+  </header>
+
+  <!-- PLAN -->
+  <section id="plan" class="reveal">
+    <div class="sec-head"><span class="num">01</span><h2>The plan at a glance</h2></div>
+    <div class="grid2">
+      <div class="card tint-terra">
+        <h3>Why February works</h3>
+        <p class="muted">Low-season fares, thin crowds at Gaudí sites, mild dry days (13–16°C), ~7 hours of
+          sun and only ~5 rainy days all month. Bring layers and a warm jacket for the evenings — and
+          comfortable shoes, you'll walk 8–12 km a day.</p>
+        <p class="muted" style="margin:0">Time it right and you'll catch <b>Festes de Santa Eulàlia (12–15 Feb 2026)</b> —
+          free street festival with human towers, fire-runs, giants and a confetti battle.</p>
+      </div>
+      <div class="card tint-teal">
+        <h3>How the 5 days flow</h3>
+        <ul class="clean">
+          <li><b>Day 1</b> — Arrive · Old City (Ramblas, Gothic, El Born)</li>
+          <li><b>Day 2</b> — Gaudí: Sagrada Família + the modernista houses</li>
+          <li><b>Day 3</b> — Park Güell · Gràcia · Montjuïc</li>
+          <li><b>Day 4</b> — Sea &amp; parks — or a Montserrat day trip</li>
+          <li><b>Day 5</b> — Last morning in El Born · fly home</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- GETTING THERE -->
+  <section id="getting" class="reveal">
+    <div class="sec-head"><span class="num">02</span><h2>Flights &amp; getting into the city</h2></div>
+    <div class="grid2">
+      <div class="card">
+        <h3>✈️ Flights — EMA ↔ BCN</h3>
+        <p class="muted"><b>Ryanair flies direct</b>, ~8×/week, ~2h15. February is low season.</p>
+        <ul class="clean">
+          <li>Fares from <b>£24 one-way / £38 return</b> (hand luggage)</li>
+          <li>All-in with a shared bag + seats together: <b>~£90–150 pp</b></li>
+          <li>Planning figure: <b>£120 pp → £360 for 3</b></li>
+          <li>Fly out early, back late, to maximise 5 days</li>
+        </ul>
+        <div class="chips">
+          <a class="chip" style="--x:0" href="https://www.ryanair.com/flights/gb/en/flights-from-east-midlands-to-barcelona" target="_blank" rel="noopener">Ryanair route</a>
+          <a class="chip" href="https://www.skyscanner.net/routes/ema/bcn/east-midlands-to-barcelona.html" target="_blank" rel="noopener">Skyscanner</a>
+        </div>
+      </div>
+      <div class="card tint-cobalt">
+        <h3>🚇 Airport → centre</h3>
+        <div class="tablewrap" style="box-shadow:none;border:0">
+          <table style="min-width:0">
+            <tbody>
+              <tr><td><b>Aerobús</b><br><span class="muted" style="font-size:.82rem">~35 min, every 5–10 min</span></td><td class="num">€7.45</td></tr>
+              <tr><td><b>Metro L9 Sud</b><br><span class="muted" style="font-size:.82rem">~45 min + change</span></td><td class="num">€5.90</td></tr>
+              <tr><td><b>Taxi</b><br><span class="muted" style="font-size:.82rem">~25 min, split 3 ways</span></td><td class="num">≈€38</td></tr>
+              <tr><td><b>Hola BCN 5-day</b><br><span class="muted" style="font-size:.82rem">airport + all city travel</span></td><td class="num">€43.30pp</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note" style="margin-top:14px">Best value: a <b>Hola BCN 120-hour card</b> each covers the airport metro <i>and</i> every metro/bus trip all week — no more tickets to buy.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAY -->
+  <section id="stay" class="reveal">
+    <div class="sec-head"><span class="num">03</span><h2>Where to stay</h2></div>
+    <p class="muted" style="max-width:65ch">For 3 adults, a central <b>2-bedroom apartment</b> beats a triple hotel room — more room, better value, and a kitchen for halal breakfasts. Stay central and you'll walk to most sights.</p>
+    <div class="grid3" style="margin-top:8px">
+      <div class="card tint-terra"><h3>Eixample</h3><p class="muted" style="margin:0">Elegant &amp; central, near Passeig de Gràcia. Walk to Sagrada Família and the Gaudí houses. <b>Top pick.</b></p></div>
+      <div class="card tint-teal"><h3>El Born / Gothic</h3><p class="muted" style="margin:0">Atmospheric old town, steps from restaurants and nightlife-free evening strolls.</p></div>
+      <div class="card tint-saffron"><h3>El Raval (north)</h3><p class="muted" style="margin:0">On the doorstep of the biggest halal-restaurant cluster. Pick a well-reviewed street.</p></div>
+    </div>
+    <p class="note">💶 February apartment rates ~<b>€110–160/night</b> (planning: €130 × 4 = <b>€520</b>). Add Catalonia's tourist tax ~<b>€5–7 pp/night</b> (~€72 total), usually paid at check-in.</p>
+  </section>
+
+  <!-- HALAL -->
+  <section id="halal" class="reveal">
+    <div class="sec-head"><span class="num">04</span><h2>Halal food guide</h2></div>
+    <p class="muted" style="max-width:66ch">Barcelona is one of Europe's easiest cities for halal food. <b>El Raval</b> — nicknamed "Little Pakistan" around Carrer de la Cera — has the densest cluster, with more by Sagrada Família. Always confirm "halal" at the door, as ownership can change.</p>
+    <div class="grid2" style="margin-top:8px">
+      <div class="card">
+        <h3 style="color:var(--terracotta)">El Raval &amp; old town</h3>
+        <div class="food">
+          <div class="r"><span class="name">Bismillah Raval Kebabish</span><span class="cui">Pakistani / grills</span><span class="tag">institution</span></div>
+          <div class="r"><span class="name">Adil Tandoori</span><span class="cui">Indian–Pakistani</span><span class="tag">since 2005</span></div>
+          <div class="r"><span class="name">Restaurante Himalaya</span><span class="cui">Indian–Pakistani</span><span class="tag">tandoori</span></div>
+          <div class="r"><span class="name">Restaurant Aladdin</span><span class="cui">Middle Eastern</span><span class="tag">kebab · falafel</span></div>
+          <div class="r"><span class="name">Al Mahara</span><span class="cui">Mediterranean halal</span><span class="tag">tagine</span></div>
+          <div class="r"><span class="name">Lal Qila</span><span class="cui">Pakistani curry</span><span class="tag">classic</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="color:var(--teal)">Near Sagrada Família &amp; sweet stops</h3>
+        <div class="food">
+          <div class="r"><span class="name">Lasun</span><span class="cui">Nepali / Indian</span><span class="tag">top rated</span></div>
+          <div class="r"><span class="name">Royal Nepal</span><span class="cui">Nepali</span><span class="tag">reliable</span></div>
+          <div class="r"><span class="name">Anauco Burger</span><span class="cui">Halal burgers</span><span class="tag">casual</span></div>
+          <div class="r"><span class="name">Halal paella spot</span><span class="cui">C/ Mallorca × Sicília</span><span class="tag">rare!</span></div>
+          <div class="r"><span class="name">Turkish bakeries</span><span class="cui">Baklava &amp; pastries</span><span class="tag">El Raval</span></div>
+          <div class="r"><span class="name">Halal butchers / grocers</span><span class="cui">Cook-in breakfasts</span><span class="tag">El Raval</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="note">🕌 Say <i>sin cerdo / sin jamón</i> (no pork/ham) outside dedicated halal places. Friday prayer facilities are in El Raval &amp; the Islamic Cultural Centre — ask your host for the nearest. Tap water is safe; seafood &amp; veg options are everywhere.</p>
+    <div class="chips">
+      <a class="chip" href="https://halalspy.com/halal-food-guide/europe/barcelona/" target="_blank" rel="noopener">HalalSpy guide</a>
+      <a class="chip" href="https://www.themuslimtraveler.net/halal-restaurants-in-barcelona/" target="_blank" rel="noopener">The Muslim Traveler</a>
+      <a class="chip" href="https://www.google.com/maps/search/?api=1&query=halal+restaurant+El+Raval+Barcelona" target="_blank" rel="noopener">Halal map · El Raval</a>
+    </div>
+  </section>
+
+  <!-- DAYS -->
+  <section id="days" class="reveal">
+    <div class="sec-head"><span class="num">05</span><h2>Day-by-day itinerary</h2></div>
+    <p class="muted" style="max-width:64ch;margin-bottom:24px">Each day is grouped by area to cut travel. Tap <b>Open route</b> to load the whole day as a walking route, or a <b>📍 chip</b> to pin a single place.</p>
+
+    <!-- Day 1 -->
+    <article class="day">
+      <div class="band">
+        <div class="dnum">1</div>
+        <div><div class="dtitle">Arrival &amp; the Old City</div><div class="darea">Las Ramblas · Gothic Quarter · El Born · El Raval</div></div>
+      </div>
+      <div class="body">
+        <ul class="timeline">
+          <li><span class="t">Morning</span><span class="d">Fly EMA → BCN. Aerobús/metro to your base, drop the bags.</span></li>
+          <li><span class="t">Midday</span><span class="d">Stroll <b>Las Ramblas</b> and dip into <b>La Boqueria</b> market for fresh juices.</span></li>
+          <li><span class="t">Afternoon</span><span class="d">The <b>Gothic Quarter</b> — Cathedral, Plaça del Pi, pretty <b>Plaça Reial</b> — then into <b>El Born</b> for Santa Maria del Mar.</span></li>
+          <li><span class="t">Evening</span><span class="d">Halal dinner in <b>El Raval</b> (Bismillah / Adil Tandoori / Aladdin).</span></li>
+        </ul>
+        <div class="chips">
+          <a class="route" href="https://www.google.com/maps/dir/Pla%C3%A7a+de+Catalunya,+Barcelona/Mercat+de+la+Boqueria,+Barcelona/Catedral+de+Barcelona/Pla%C3%A7a+Reial,+Barcelona/Bas%C3%ADlica+de+Santa+Maria+del+Mar,+Barcelona/Carrer+de+la+Cera,+Barcelona" target="_blank" rel="noopener">Open route</a>
+          <a class="chip" href="https://www.google.com/maps/search/?api=1&query=La+Rambla+Barcelona" target="_blank" rel="noopener">Las Ramblas</a>
+          <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Mercat+de+la+Boqueria" target="_blank" rel="noopener">La Boqueria</a>
+          <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Catedral+de+Barcelona" target="_blank" rel="noopener">Cathedral</a>
+          <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Pla%C3%A7a+Reial+Barcelona" target="_blank" rel="noopener">Plaça Reial</a>
+          <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Bas%C3%ADlica+de+Santa+Maria+del+Mar" target="_blank" rel="noopener">Santa Maria del Mar</a>
+        </div>
+        <p class="note">Low-key first day — nothing needs pre-booking. Watch bags on Las Ramblas &amp; the metro.</p>
+      </div>
+    </article>
+
+    <!-- Day 2 -->
+    <article class="day">
+      <div class="band">
+        <div class="dnum">2</div>
+        <div><div class="dtitle">Gaudí &amp; Modernisme</div><div class="darea">Sagrada Família · Passeig de Gràcia</div></div>
+      </div>
+      <div class="body">
+        <ul class="timeline">
+          <li><span class="t">Morning</span><span class="d"><b>Sagrada Família</b> — book the <b>first slot</b>; add a tower for the view. Gaudí's masterpiece.</span></li>
+          <li><span class="t">Lunch</span><span class="d">Halal near the basilica — <b>Lasun</b> or <b>Royal Nepal</b>.</span></li>
+          <li><span class="t">Afternoon</span><span class="d">Walk grand <b>Passeig de Gràcia</b> — <b>Casa Milà (La Pedrera)</b> &amp; <b>Casa Batlló</b>. Go inside at least one.</span></li>
+          <li><span class="t">Evening</span><span class="d">Cafés &amp; shops around Passeig de Gràcia; dinner back in the centre.</span></li>
+        </ul>
+        <div class="chips">
+          <a class="route" href="https://www.google.com/maps/dir/Sagrada+Fam%C3%ADlia,+Barcelona/Casa+Mil%C3%A0+La+Pedrera,+Barcelona/Casa+Batll%C3%B3,+Barcelona/Passeig+de+Gr%C3%A0cia,+Barcelona/Pla%C3%A7a+de+Catalunya,+Barcelona" target="_blank" rel="noopener">Open route</a>
+          <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Sagrada+Familia" target="_blank" rel="noopener">Sagrada Família</a>
+          <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Casa+Mil%C3%A0+La+Pedrera" target="_blank" rel="noopener">Casa Milà</a>
+          <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Casa+Batll%C3%B3" target="_blank" rel="noopener">Casa Batlló</a>
+          <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Passeig+de+Gr%C3%A0cia+Barcelona" target="_blank" rel="noopener">Passeig de Gràcia</a>
+        </div>
+        <p class="note">⚠️ Book <b>Sagrada Família</b> &amp; <b>Casa Batlló</b> online in advance — they sell out and there's no walk-up.</p>
+      </div>
+    </article>
+
+    <!-- Day 3 -->
+    <article class="day">
+      <div class="band">
+        <div class="dnum">3</div>
+        <div><div class="dtitle">Park Güell, Gràcia &amp; Montjuïc</div><div class="darea">Mosaics · village squares · hilltop views</div></div>
+      </div>
+      <div class="body">
+        <ul class="timeline">
+          <li><span class="t">Morning</span><span class="d"><b>Park Güell</b> — Gaudí's mosaic park &amp; city views. Book a timed Monumental Zone slot.</span></li>
+          <li><span class="t">Midday</span><span class="d">Wander down into bohemian <b>Gràcia</b> for lunch on a village square.</span></li>
+          <li><span class="t">Afternoon</span><span class="d"><b>Montjuïc</b> — cable car up, <b>Montjuïc Castle</b> &amp; the <b>MNAC</b> art museum.</span></li>
+          <li><span class="t">Evening</span><span class="d"><b>Magic Fountain</b> light &amp; music show (free).</span></li>
+        </ul>
+        <div class="chips">
+          <a class="route" href="https://www.google.com/maps/dir/Park+G%C3%BCell,+Barcelona/Pla%C3%A7a+del+Sol,+Barcelona/Museu+Nacional+d'Art+de+Catalunya/Castell+de+Montju%C3%AFc,+Barcelona/Font+M%C3%A0gica+de+Montju%C3%AFc" target="_blank" rel="noopener">Open route</a>
+          <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Park+G%C3%BCell" target="_blank" rel="noopener">Park Güell</a>
+          <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Pla%C3%A7a+del+Sol+Gr%C3%A0cia+Barcelona" target="_blank" rel="noopener">Gràcia</a>
+          <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Tel%C3%A8feric+de+Montju%C3%AFc" target="_blank" rel="noopener">Cable car</a>
+          <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Castell+de+Montju%C3%AFc" target="_blank" rel="noopener">Castle</a>
+          <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Font+M%C3%A0gica+de+Montju%C3%AFc" target="_blank" rel="noopener">Magic Fountain</a>
+        </div>
+        <p class="note">⚠️ Magic Fountain runs a <b>limited winter schedule</b> (usually Thu–Sat) — check the dates before you go.</p>
+      </div>
+    </article>
+
+    <!-- Day 4 -->
+    <article class="day">
+      <div class="band">
+        <div class="dnum">4</div>
+        <div><div class="dtitle">Sea &amp; parks — or a mountain escape</div><div class="darea">Barceloneta · Ciutadella — or Montserrat</div></div>
+      </div>
+      <div class="body">
+        <div class="grid2" style="gap:14px">
+          <div>
+            <h3 style="font-size:1.05rem">Option A — Waterfront (relaxed)</h3>
+            <ul class="timeline">
+              <li><span class="t">AM</span><span class="d"><b>Arc de Triomf</b> → <b>Parc de la Ciutadella</b> (cascade &amp; lake).</span></li>
+              <li><span class="t">Lunch</span><span class="d"><b>Barceloneta</b> boardwalk — halal <b>paella/seafood</b> &amp; a winter sea walk.</span></li>
+              <li><span class="t">PM</span><span class="d">Optional <b>Camp Nou</b> / FC Barcelona for football fans (check status).</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3 style="font-size:1.05rem">Option B — Montserrat day trip</h3>
+            <ul class="timeline">
+              <li><span class="t">Day</span><span class="d">Train + rack railway/cable car to the <b>Montserrat</b> mountain monastery, ~1h each way.</span></li>
+              <li><span class="t">Tip</span><span class="d">Dramatic peaks &amp; viewpoints. Pack halal snacks — options up top are limited.</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="chips">
+          <a class="route" href="https://www.google.com/maps/dir/Arc+de+Triomf,+Barcelona/Parc+de+la+Ciutadella,+Barcelona/Port+Vell,+Barcelona/Platja+de+la+Barceloneta" target="_blank" rel="noopener">Open seaside route</a>
+          <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Parc+de+la+Ciutadella" target="_blank" rel="noopener">Ciutadella</a>
+          <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Barceloneta+Barcelona" target="_blank" rel="noopener">Barceloneta</a>
+          <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Montserrat+Monastery" target="_blank" rel="noopener">Montserrat</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Day 5 -->
+    <article class="day">
+      <div class="band">
+        <div class="dnum">5</div>
+        <div><div class="dtitle">Last morning &amp; fly home</div><div class="darea">El Born / Ribera · flexible</div></div>
+      </div>
+      <div class="body">
+        <ul class="timeline">
+          <li><span class="t">Morning</span><span class="d">Souvenirs in <b>El Born</b>, the <b>Picasso Museum</b>, or a relaxed halal brunch — depending on your flight time.</span></li>
+          <li><span class="t">Midday</span><span class="d">Collect bags, Aerobús/metro to BCN, fly home to EMA.</span></li>
+        </ul>
+        <div class="chips">
+          <a class="route" href="https://www.google.com/maps/dir/Pla%C3%A7a+de+Catalunya,+Barcelona/Museu+Picasso+Barcelona/El+Born+CCM,+Barcelona" target="_blank" rel="noopener">Open route</a>
+          <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Museu+Picasso+Barcelona" target="_blank" rel="noopener">Picasso Museum</a>
+          <a class="chip" href="https://www.google.com/maps/search/?api=1&query=El+Born+Barcelona" target="_blank" rel="noopener">El Born</a>
+        </div>
+        <p class="note">Leave ~3 hours before departure to reach the airport, clear security and do last shopping.</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- COST -->
+  <section id="cost" class="reveal">
+    <div class="sec-head"><span class="num">06</span><h2>What it costs — 3 adults</h2></div>
+    <p class="muted" style="max-width:64ch">Planning estimate at <b>£1 ≈ €1.17</b>. Prices are 2026 estimates — confirm live prices when you book.</p>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>Item</th><th>Basis</th><th class="num">€ (3)</th><th class="num">£ (3)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="ico">✈️</span> Flights</td><td class="muted">Ryanair return, ~£120pp incl. bag/seats</td><td class="num">—</td><td class="num">360</td></tr>
+          <tr><td><span class="ico">🏨</span> Accommodation</td><td class="muted">Central 2-bed apt, 4 nights @ €130</td><td class="num">520</td><td class="num">445</td></tr>
+          <tr><td><span class="ico">🧾</span> Tourist tax</td><td class="muted">~€6 pp/night × 3 × 4</td><td class="num">72</td><td class="num">62</td></tr>
+          <tr><td><span class="ico">🚇</span> Transport</td><td class="muted">Hola BCN 5-day (incl. airport) × 3</td><td class="num">130</td><td class="num">111</td></tr>
+          <tr><td><span class="ico">🎟️</span> Attractions</td><td class="muted">Sagrada + Güell + Batlló + cable car, ~€98pp</td><td class="num">294</td><td class="num">252</td></tr>
+          <tr><td><span class="ico">🍽️</span> Food (halal)</td><td class="muted">~€40 pp/day × 5 × 3</td><td class="num">600</td><td class="num">513</td></tr>
+          <tr><td><span class="ico">🛍️</span> Extras / contingency</td><td class="muted">Snacks, souvenirs, taxis, treats</td><td class="num">120</td><td class="num">103</td></tr>
+          <tr class="total"><td>Total</td><td class="muted">3 adults · 5 days</td><td class="num">≈1,736 +✈️</td><td class="num">≈1,846</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid3" style="margin-top:24px">
+      <div class="card tier">
+        <span class="badge" style="background:var(--teal)">Budget</span>
+        <div class="price">£1,650</div><div class="pp">~£550 per person</div>
+        <ul><li>Hand-luggage only</li><li>Hostel / basic apartment</li><li>Fewer paid sights</li><li>Street-food &amp; grill meals</li></ul>
+      </div>
+      <div class="card tier mid">
+        <span class="badge" style="background:var(--accent)">Planning</span>
+        <div class="price">£1,850</div><div class="pp">~£615 per person</div>
+        <ul><li>Checked bag + seats together</li><li>Central 2-bed apartment</li><li>Core Gaudí + Montjuïc</li><li>Mix of grills &amp; sit-down meals</li></ul>
+      </div>
+      <div class="card tier">
+        <span class="badge" style="background:var(--saffron)">Comfortable</span>
+        <div class="price">£2,300</div><div class="pp">~£770 per person</div>
+        <ul><li>Extra bags + priority</li><li>Nicer/larger apartment</li><li>All Gaudí houses + tower</li><li>Table dinners throughout</li></ul>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:22px">
+      <h3>🎟️ Attraction prices (per person · 2026 · book online)</h3>
+      <div class="food">
+        <div class="r" style="grid-template-columns:1.6fr auto"><span class="name">Sagrada Família <span class="cui">with audio guide</span></span><span class="tag">~€33.80</span></div>
+        <div class="r" style="grid-template-columns:1.6fr auto"><span class="name">Park Güell <span class="cui">Monumental Zone, advance-only</span></span><span class="tag">€13</span></div>
+        <div class="r" style="grid-template-columns:1.6fr auto"><span class="name">Casa Batlló <span class="cui">Blue ticket (Silver/Gold €38/€43)</span></span><span class="tag">~€33</span></div>
+        <div class="r" style="grid-template-columns:1.6fr auto"><span class="name">Casa Milà / La Pedrera <span class="cui">optional</span></span><span class="tag">~€28</span></div>
+        <div class="r" style="grid-template-columns:1.6fr auto"><span class="name">Montjuïc cable car <span class="cui">return (Castle/MNAC €12 each)</span></span><span class="tag">~€16.50</span></div>
+        <div class="r" style="grid-template-columns:1.6fr auto"><span class="name">Magic Fountain · Santa Eulàlia festival <span class="cui">low-cost highlights</span></span><span class="tag">Free</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHECKLIST -->
+  <section id="checklist" class="reveal">
+    <div class="sec-head"><span class="num">07</span><h2>Pre-trip checklist</h2></div>
+    <div class="card check">
+      <label><input type="checkbox"><span>Book flights — add one shared checked bag + seats together</span></label>
+      <label><input type="checkbox"><span>Book central 2-bed apartment with a kitchen</span></label>
+      <label><input type="checkbox"><span>Pre-book Sagrada Família (first slot) — sells out</span></label>
+      <label><input type="checkbox"><span>Pre-book Park Güell timed entry — sells out</span></label>
+      <label><input type="checkbox"><span>Pre-book Casa Batlló (and/or Casa Milà)</span></label>
+      <label><input type="checkbox"><span>Buy Hola BCN cards — covers airport + city</span></label>
+      <label><input type="checkbox"><span>Check Magic Fountain schedule &amp; Santa Eulàlia dates</span></label>
+      <label><input type="checkbox"><span>Travel insurance + GHIC cards for all three</span></label>
+      <label><input type="checkbox"><span>Download an offline Google Map of Barcelona</span></label>
+      <label><input type="checkbox"><span>Fee-free card (Monzo/Starling/Revolut) for € spending</span></label>
+      <label><input type="checkbox"><span>Note nearest mosque / prayer space to your apartment</span></label>
+      <label><input type="checkbox"><span>Pack layers, warm jacket, waterproof, comfy shoes, adapter</span></label>
+    </div>
+  </section>
+
+  <footer>
+    <p><b>🏛️ Barcelona · February 2026 — halal-friendly, 3 adults.</b> Built as a personal trip guide.
+      Prices are 2026 planning estimates and vary by booking date, exchange rate and choices — always confirm live prices when you book, and confirm "halal" at each restaurant as ownership can change.</p>
+    <p style="margin:0">Sources: Ryanair · Skyscanner · Weather Spark · HalalSpy · The Muslim Traveler · Sagrada Família / Park Güell / Casa Batlló official · TMB / Aerobús · Barcelona City Council (Santa Eulàlia).</p>
+  </footer>
+
+</div>
+
+<script>
+  // Trencadís mosaic bands — cycle Gaudí tile colours
+  (function(){
+    var cols=['#BC5326','#12756E','#D9971F','#2C5AA0','#A2431C','#3FA79E','#E8B04A'];
+    document.querySelectorAll('.mosaic').forEach(function(m){
+      var n=60;
+      for(var i=0;i<n;i++){
+        var s=document.createElement('i');
+        s.style.background=cols[i%cols.length];
+        m.appendChild(s);
+      }
+    });
+  })();
+
+  // Scroll reveal
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.08});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  // Active nav highlight
+  var links=[].slice.call(document.querySelectorAll('nav.top a.pill'));
+  var map={};
+  links.forEach(function(l){ map[l.getAttribute('href').slice(1)]=l; });
+  var so=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        links.forEach(function(l){ l.classList.remove('active'); });
+        var id=e.target.id; if(map[id]) map[id].classList.add('active');
+      }
+    });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  document.querySelectorAll('section[id]').forEach(function(s){ so.observe(s); });
+</script>
